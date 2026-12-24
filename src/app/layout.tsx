@@ -7,7 +7,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { shop } from "@/data/shop";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://sathishtailor.vercel.app"),
   title: "Sathish Tailor Shop, Kallagam | சதீஷ் டெய்லர் ஷாப், கல்லகம்",
   description:
     "Ladies and gents tailor in Kallagam: blouse, bridal blouse, chudidhar, shirt, pant, uniform stitching and alterations. Order on WhatsApp: 95515 48148.",

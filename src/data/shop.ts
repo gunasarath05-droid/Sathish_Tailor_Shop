@@ -7,6 +7,7 @@ export const shop = {
   email: "sathishtailorsshop@gmail.com",
   instagram: "sathishtailorshop",
   maps: "https://www.google.com/maps?cid=5229271646744359361",
+  address: "கல்லகம், தமிழ்நாடு 621653",
   geo: { lat: 11.0279375, lng: 79.0013125 },
 };
 
@@ -29,6 +30,10 @@ export const steps = [
   { name: "தையல்", text: "பாகங்களைச் சேர்த்துத் தைக்கிறோம்." },
   { name: "ரெடி", text: "பார்டர் வைத்து முடித்ததும், போட்டுப் பார்த்து வாங்கிக் கொள்ளுங்கள்." },
 ];
+
+// "துணியிலிருந்து பிளவுஸ் வரை" வீடியோ: public/making.mp4 போட்டு, இங்கே "making.mp4" என்று எழுதவும்.
+// காலியாக இருந்தால் வரைபட அனிமேஷன் வரும்.
+export const makingVideo: string = "making.mp4";
 
 // Gallery: படங்களை public/gallery-க்குள் போட்டு, இங்கே ஒரு வரி சேர்க்கவும்.
 // { src: "gallery/blouse-1.jpg", name: "பிரைடல் பிளவுஸ்" }

@@ -7,12 +7,11 @@ import { shop } from "@/data/shop";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** Clear over the hero photo, ivory after it. The measuring tape pulls out as the page scrolls. */
+/** Clear over the hero photo, ivory after it. */
 export default function Header() {
-  const bar = useRef<HTMLElement>(null), tape = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLElement>(null);
   useGSAP(() => {
-    gsap.fromTo(tape.current, { xPercent: -100 }, { xPercent: 0, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
-    ScrollTrigger.create({ start: () => innerHeight * 0.12, end: "max", onToggle: (s) => bar.current?.classList.toggle("solid", s.isActive) });
+    ScrollTrigger.create({ start: () => innerHeight * 0.12, end: "max", onEnter: () => bar.current?.classList.add("solid"), onLeaveBack: () => bar.current?.classList.remove("solid") });
   });
   return (
     <header ref={bar}>
@@ -23,7 +22,6 @@ export default function Header() {
         <a className="n" href="#visit">கடை முகவரி</a>
         <a className="btn" href={"tel:+" + shop.phoneIntl}>{shop.phone}</a>
       </div>
-      <div className="pull" aria-hidden="true"><div ref={tape} /></div>
     </header>
   );
 }
