@@ -9,14 +9,13 @@ import { text } from "@/data/text";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** Down-scroll moves this strip sideways. Without motion it is a normal sideways scroller,
- *  and on phones a short stacked section (see globals.css). */
+/** Down-scroll moves this strip sideways. Without motion it is a normal sideways scroller. */
 export default function Story({ lang }: { lang: Lang }) {
   const t = text[lang].story;
   const root = useRef<HTMLElement>(null), strip = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
-      gsap.matchMedia().add("(prefers-reduced-motion: no-preference) and (min-width: 761px)", () => {
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
         const el = root.current!, s = strip.current!;
         el.classList.add("play");
         const run = () => s.scrollWidth - document.documentElement.clientWidth;
@@ -39,7 +38,7 @@ export default function Story({ lang }: { lang: Lang }) {
         <div className="p1"><h2>{t.title}</h2><p>{t.text}</p><a className="btn line" href="#order">{t.cta}</a></div>
         <div className="p2 par"><Photo name="stitch" alt={t.alt1} sizes="(max-width: 820px) 88vw, 543px" loading="lazy" /></div>
         <div className="p3"><p className="say2 blur">{t.say}</p></div>
-        <div className="p4"><div className="wide par"><Photo name="table" alt={t.alt2} sizes="(max-width: 760px) 110vw, 1463px" loading="lazy" /></div>
+        <div className="p4"><div className="wide par"><Photo name="table" alt={t.alt2} sizes="(max-width: 760px) 225vw, 1463px" loading="lazy" /></div>
           <div className="c1"><h3>{t.care}</h3></div>
           <div className="c2"><ul>{t.points.map((p) => <li key={p}>{p}</li>)}</ul></div>
         </div>

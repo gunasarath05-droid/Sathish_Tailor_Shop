@@ -40,8 +40,8 @@ const ta = {
     open: "இப்போது கடை திறந்திருக்கிறது", closed: "இப்போது கடை மூடியிருக்கிறது",
     hours: [["திங்கள் – சனி", "காலை 8 – இரவு 8:30"], ["ஞாயிறு", "காலை 8 – மாலை 4"]],
   },
-  footer: { text: "பெண்கள், ஆண்கள், குழந்தைகள் அனைவருக்கும் அளவுக்கேற்ற தையல்.", see: "பார்க்க", hours: "கடை நேரம்", contact: "தொடர்பு", word: ["சதீஷ்", "டெய்லர்"] },
-  bar: { label: "விரைவு தொடர்பு", order: "ஆர்டர்", call: "அழைக்க", hello: "வணக்கம், ஒரு விவரம் கேட்க வேண்டும்." },
+  contact: "தொடர்பு",
+  float: { label: "விரைவு தொடர்பு", call: "அழைக்க", hello: "வணக்கம், ஒரு விவரம் கேட்க வேண்டும்." },
 };
 
 const en: typeof ta = {
@@ -83,8 +83,8 @@ const en: typeof ta = {
     open: "The shop is open now", closed: "The shop is closed now",
     hours: [["Monday – Saturday", "8 am – 8:30 pm"], ["Sunday", "8 am – 4 pm"]],
   },
-  footer: { text: "Made-to-measure tailoring for women, men and children.", see: "Explore", hours: "Shop hours", contact: "Contact", word: ["Sathish", "Tailor"] },
-  bar: { label: "Quick contact", order: "Order", call: "Call", hello: "Hello, I have a question." },
+  contact: "Contact",
+  float: { label: "Quick contact", call: "Call", hello: "Hello, I have a question." },
 };
 
 export const text: Record<Lang, typeof ta> = { ta, en };
