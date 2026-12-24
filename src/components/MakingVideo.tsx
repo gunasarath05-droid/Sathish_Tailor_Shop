@@ -3,14 +3,21 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { steps } from "@/data/shop";
+import { makingVideo, makingVideoMobile, steps, type Lang } from "@/data/shop";
+import { text } from "@/data/text";
+
+const full = "/" + makingVideo, small = makingVideoMobile && "/" + makingVideoMobile;
+const phone = "(max-width: 820px)";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /** Scrolling plays the video forward and back, and the step names follow it.
  *  Encode with every frame a keyframe so it moves smoothly:
- *  ffmpeg -i in.mp4 -an -vf scale=1600:-2 -c:v libx264 -g 1 -crf 26 -pix_fmt yuv420p -movflags +faststart public/making.mp4 */
-export default function MakingVideo({ src }: { src: string }) {
+ *  ffmpeg -i in.mp4 -an -vf scale=1600:-2 -c:v libx264 -g 1 -crf 26 -pix_fmt yuv420p -movflags +faststart public/making.mp4
+ *  Phones get a smaller copy:
+ *  ffmpeg -i public/making.mp4 -an -vf scale=720:-2 -c:v libx264 -preset slow -g 5 -bf 0 -crf 28 -pix_fmt yuv420p -movflags +faststart public/making-m.mp4 */
+export default function MakingVideo({ lang }: { lang: Lang }) {
+  const t = text[lang].making;
   const root = useRef<HTMLElement>(null), vid = useRef<HTMLVideoElement>(null);
   useGSAP(
     () => {
@@ -23,7 +30,7 @@ export default function MakingVideo({ src }: { src: string }) {
 
         // whole file in memory: jumping to any frame needs no network
         let url = "", gone = false;
-        const load = () => fetch(src).then((r) => r.blob()).then((b) => { if (!gone) { url = URL.createObjectURL(b); v.src = url; v.load(); } }).catch(() => {});
+        const load = () => fetch(small && matchMedia(phone).matches ? small : full).then((r) => r.blob()).then((b) => { if (!gone) { url = URL.createObjectURL(b); v.src = url; v.load(); } }).catch(() => {});
         const near = ScrollTrigger.create({ trigger: el, start: "top 350%", once: true, onEnter: load });
 
         let goal = 0, now = 0, step = 0;
@@ -54,8 +61,11 @@ export default function MakingVideo({ src }: { src: string }) {
   return (
     <section id="making" className="mv" ref={root}>
       <div className="stick"><div className="film">
-        <video ref={vid} src={src} poster="making.jpg" muted playsInline preload="none" controls aria-label="துணி பிளவுஸாக மாறும் வீடியோ" />
-        <div className="cap"><h2>துணியிலிருந்து பிளவுஸ் வரை</h2><ol>{steps.map((s) => <li key={s.name}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol></div>
+        <video ref={vid} poster="/making.jpg" muted playsInline preload="none" controls aria-label={t.video}>
+          {small && <source src={small} media={phone} type="video/mp4" />}
+          <source src={full} type="video/mp4" />
+        </video>
+        <div className="cap"><h2>{t.title}</h2><ol>{steps.map((s) => <li key={s[lang].name}><h3>{s[lang].name}</h3><p>{s[lang].text}</p></li>)}</ol></div>
       </div></div>
     </section>
   );

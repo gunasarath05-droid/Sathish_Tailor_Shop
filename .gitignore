@@ -43,3 +43,6 @@ next-env.d.ts
 # downloaded by scripts/fetch-photos.mjs
 /public/photos/.*.fallback
 /PUSH-TO-GITHUB.bat
+
+# made by scripts/optimize-photos.mjs
+/public/photos/*.webp

@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "photos": "node scripts/fetch-photos.mjs",
+    "photos": "node scripts/fetch-photos.mjs && node scripts/optimize-photos.mjs",
     "predev": "npm run photos",
     "prebuild": "npm run photos"
   },
@@ -25,6 +25,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "sharp": "^0.35.6",
     "typescript": "^5"
   }
 }

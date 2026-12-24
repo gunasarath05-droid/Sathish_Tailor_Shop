@@ -5,13 +5,17 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import SplitText from "./reactbits/SplitText";
 import Magnet from "./reactbits/Magnet";
+import Photo from "./Photo";
+import type { Lang } from "@/data/shop";
+import { text } from "@/data/text";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const floats = ["silk", "threads", "cut", "saree"];
 
 /** Full-screen photo closes into a rounded card, loose photos drift up, and the statement comes into focus. */
-export default function Hero() {
+export default function Hero({ lang }: { lang: Lang }) {
+  const t = text[lang].hero;
   const root = useRef<HTMLElement>(null);
   useGSAP(
     () => {
@@ -45,16 +49,19 @@ export default function Hero() {
     <section className="hero" ref={root}>
       <div className="stage">
         <div className="frame">
-          <img src="photos/hero.jpg" alt="பழைய தையல் மெஷினில் துணி தைக்கும் கைகள்" />
+          <picture>
+            <source media="(max-aspect-ratio: 9/14)" srcSet="/photos/hero-tall.webp" />
+            <Photo name="hero" alt={t.alt} sizes="max(100vw, 158vh)" fetchPriority="high" />
+          </picture>
           <div className="shade" />
           <div className="copy">
-            <SplitText tag="h1" text="உங்கள் அளவுக்கே அழகாகத் தைக்கிறோம்" splitType="words" mask from={{ yPercent: 115 }} to={{ yPercent: 0 }} delay={120} duration={1.1} trigger="load" />
-            <p>பெண்கள், ஆண்கள், குழந்தைகள் அனைவருக்கும் கல்லகத்தில் தைத்துத் தருகிறோம்.</p>
-            <div className="acts"><Magnet padding={50} magnetStrength={5}><a className="btn big" href="#order">WhatsApp-இல் ஆர்டர் செய்ய</a></Magnet></div>
+            <SplitText tag="h1" text={t.title} splitType="words" mask from={{ yPercent: 115 }} to={{ yPercent: 0 }} delay={120} duration={1.1} trigger="load" />
+            <p>{t.text}</p>
+            <div className="acts"><Magnet padding={50} magnetStrength={5}><a className="btn big" href="#order">{t.cta}</a></Magnet></div>
           </div>
         </div>
-        <div className="floats" aria-hidden="true">{floats.map((f) => <img key={f} src={`photos/${f}.jpg`} alt="" />)}</div>
-        <div className="state"><h2>துணி உங்களுடையது. அதை உங்களுக்கே பொருந்த வைப்பது எங்கள் வேலை.</h2></div>
+        <div className="floats" aria-hidden="true">{floats.map((f) => <Photo key={f} name={f} sizes="(max-width: 820px) 46vw, 24vw" />)}</div>
+        <div className="state"><h2>{t.state}</h2></div>
       </div>
     </section>
   );

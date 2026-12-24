@@ -3,17 +3,20 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Photo from "./Photo";
+import type { Lang } from "@/data/shop";
+import { text } from "@/data/text";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const points = ["உங்கள் அளவை நேரில் எடுத்துத் தைக்கிறோம்", "போட்டுப் பார்த்த பிறகு வாங்கிக் கொள்ளலாம்", "பழைய உடைகளுக்கு ஆல்டரேஷன் உண்டு", "WhatsApp-இல் டிசைன் அனுப்பி ஆர்டர் செய்யலாம்"];
-
-/** Down-scroll moves this strip sideways. Without motion it is a normal sideways scroller. */
-export default function Story() {
+/** Down-scroll moves this strip sideways. Without motion it is a normal sideways scroller,
+ *  and on phones a short stacked section (see globals.css). */
+export default function Story({ lang }: { lang: Lang }) {
+  const t = text[lang].story;
   const root = useRef<HTMLElement>(null), strip = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
-      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference) and (min-width: 761px)", () => {
         const el = root.current!, s = strip.current!;
         el.classList.add("play");
         const run = () => s.scrollWidth - document.documentElement.clientWidth;
@@ -33,12 +36,12 @@ export default function Story() {
   return (
     <section id="story" ref={root}>
       <div className="stage"><div className="strip" ref={strip}>
-        <div className="p1"><h2>விசேஷத்துக்கும், தினசரிக்கும்</h2><p>கல்யாண பிளவுஸ் முதல் பள்ளி யூனிஃபார்ம் வரை, ஒவ்வொன்றையும் அணிபவரின் அளவுக்கே தைக்கிறோம்.</p><a className="btn line" href="#order">ஆர்டர் செய்ய</a></div>
-        <div className="p2 par"><img src="photos/stitch.jpg" alt="தையல் மெஷினில் பட்டுத் துணி தைக்கும் கை" /></div>
-        <div className="p3"><p className="say2 blur">சரியாகப் பொருந்தும் உடையில் ஒரு தனி நம்பிக்கை உண்டு.</p></div>
-        <div className="p4"><div className="wide par"><img src="photos/table.jpg" alt="நூல்களும், துணி அளக்கும் கைகளும்" /></div>
-          <div className="c1"><h3>அவசரமில்லாமல் அளந்து, கவனமாகத் தைப்பது எங்கள் வழக்கம்.</h3></div>
-          <div className="c2"><ul>{points.map((p) => <li key={p}>{p}</li>)}</ul></div>
+        <div className="p1"><h2>{t.title}</h2><p>{t.text}</p><a className="btn line" href="#order">{t.cta}</a></div>
+        <div className="p2 par"><Photo name="stitch" alt={t.alt1} sizes="(max-width: 820px) 88vw, 543px" loading="lazy" /></div>
+        <div className="p3"><p className="say2 blur">{t.say}</p></div>
+        <div className="p4"><div className="wide par"><Photo name="table" alt={t.alt2} sizes="(max-width: 760px) 110vw, 1463px" loading="lazy" /></div>
+          <div className="c1"><h3>{t.care}</h3></div>
+          <div className="c2"><ul>{t.points.map((p) => <li key={p}>{p}</li>)}</ul></div>
         </div>
       </div></div>
     </section>

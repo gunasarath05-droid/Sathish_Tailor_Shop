@@ -3,7 +3,8 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { steps } from "@/data/shop";
+import { steps, type Lang } from "@/data/shop";
+import { text } from "@/data/text";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -16,7 +17,8 @@ const borders = ["M298 84Q300 210 350 214T402 84", "M149 261 220 285", "M551 261
 const laid = { ".sl": { x: -98, y: 128, rotation: -10 }, ".bl": { x: -52, y: 8, rotation: 0 }, ".br": { x: 52, y: 8, rotation: 0 }, ".sr": { x: 98, y: 128, rotation: 10 } };
 
 /** Scroll turns a plain cloth into a finished blouse. Without motion, the finished blouse and all steps show. */
-export default function BlouseDrawing() {
+export default function BlouseDrawing({ lang }: { lang: Lang }) {
+  const t = text[lang].making;
   const root = useRef<HTMLElement>(null);
   useGSAP(
     () => {
@@ -63,10 +65,10 @@ export default function BlouseDrawing() {
     <section id="making" ref={root}>
       <div className="stick">
         <div className="in mk">
-          <div className="say"><h2>துணியிலிருந்து பிளவுஸ் வரை</h2>
-            <ol>{steps.map((s) => <li key={s.name}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol>
+          <div className="say"><h2>{t.title}</h2>
+            <ol>{steps.map((s) => <li key={s[lang].name}><h3>{s[lang].name}</h3><p>{s[lang].text}</p></li>)}</ol>
           </div>
-          <svg viewBox="0 0 700 520" role="img" aria-label="துணி பிளவுஸாக மாறும் படம்">
+          <svg viewBox="0 0 700 520" role="img" aria-label={t.drawing}>
             <defs>
               <pattern id="silk" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#b3182c" /><path d="M0 22H44M22 0V44" stroke="#c3283b" strokeWidth="1" /><path d="M11 5q6 6 0 12-6-6 0-12Zm22 22q6 6 0 12-6-6 0-12Z" fill="#f6a91b" /></pattern>
               {seams.map((d, i) => <mask key={d} id={"s" + i} maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="520"><path className="sew" pathLength={1} d={d} fill="none" stroke="#fff" strokeWidth="12" /></mask>)}

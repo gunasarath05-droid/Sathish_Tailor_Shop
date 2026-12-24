@@ -5,7 +5,7 @@ body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.65 "Anek Tami
 section{padding-block:clamp(64px,9vw,130px)}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
 h1,h2{line-height:1.32}h2{font-size:clamp(32px,4.8vw,62px)}h3{font-size:26px;line-height:1.35}
-a{color:inherit}img{max-width:100%;display:block}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 26px;border-radius:99px;font-weight:650;text-decoration:none;background:var(--gold);color:#241300;transition:background .25s,color .25s,box-shadow .25s}
 .btn:hover{background:#ffc046}.btn.big{min-height:66px;padding-inline:36px;font-size:19px}
 .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.line:hover{background:var(--wine);color:#fff;box-shadow:none}
@@ -16,11 +16,12 @@ header{position:fixed;inset:0 0 auto;z-index:9;color:#fff;transition:background 
 header .in{display:flex;align-items:center;gap:28px;min-height:76px}
 .logo{margin-right:auto;display:grid}.logo img{grid-area:1/1;height:64px;width:auto;transition:opacity .35s}.logo .dk{opacity:0}
 header .n{text-decoration:none;font-weight:600;padding:10px 0}header .n:hover{text-decoration:underline;text-underline-offset:7px}
+header .lang{display:grid;align-items:center;min-height:44px;padding-inline:4px;font-weight:600;text-underline-offset:5px}
 header.solid{background:var(--ivory);color:var(--ink);box-shadow:0 1px 0 #1f101216}.solid .dk{opacity:1}.solid .lt{opacity:0}
 
 .hero{padding:0}
 .frame{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--wine);color:#fff}
-.frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shade{position:absolute;inset:0;background:linear-gradient(#2a060acc,#2a060a80 45%,#2a060ab8)}
 .copy{position:absolute;inset:80px 0 0;display:grid;align-content:center;justify-items:center;text-align:center;gap:16px;padding-inline:18px}
 .copy h1{font-size:clamp(38px,7vw,96px);max-width:11em;line-height:1.36}
@@ -101,11 +102,16 @@ footer{overflow:hidden;border-top:1px solid #ffffff2b;padding-top:clamp(48px,6vw
 @media(max-width:820px){.o,.v,.mk{grid-template-columns:minmax(0,1fr)}.mk svg{order:-1}
 #making.play .mk svg{max-height:46svh}#making.play .mk{gap:6px}#making.play .mk ol{margin-top:4px}#making.play li h3{font-size:50px}#making.play .stick{padding-bottom:56px}
 #story .stage{padding-bottom:56px}.floats{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){header .n{display:none}.logo img{height:56px}.nav{display:none}#order{border-radius:28px 28px 0 0}
+@media(max-width:760px){header .n{display:none}header .in{gap:14px}header .btn{padding-inline:20px;white-space:nowrap}.logo img{height:56px}.nav{display:none}#order{border-radius:28px 28px 0 0}
 .play .floats img:nth-child(1){left:-4vw;top:15%;width:42vw}.play .floats img:nth-child(2){right:4vw;top:13%;width:30vw}.play .floats img:nth-child(3){left:6vw;bottom:13%;width:36vw}.play .floats img:nth-child(4){right:-6vw;bottom:17%;width:44vw}
 .p2{height:74%}.p4{height:80%}.c1{top:8%}.c2{bottom:8%}
 .ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl,.ft nav:last-child{grid-column:1/-1}
-.bar{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;z-index:8}.bar a{border-radius:0;min-height:56px}.bar a+a{background:var(--ink);color:#fff}}
+.bar{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);z-index:8}.bar a{border-radius:0;min-height:56px;padding-inline:6px}.bar .wa{background:#17683f;color:#fff}.bar .call{background:var(--ink);color:#fff}
+/* phones: shorter scroll scenes, and the story stacked instead of sideways */
+.hero.play{height:200vh}#making.play,#making.mv.play{height:240vh}
+#story{overflow:visible}#story .stage{height:auto;min-height:0;padding-block:64px}
+.strip{display:grid;width:auto;height:auto;gap:36px;padding-inline:18px}.p1,.p4{width:auto}.p2,.p3{display:none}
+.p4{height:auto}.wide{height:240px}.c1,.c2{position:static;width:auto;padding:24px 0 0;border-radius:0}}
 @media(max-width:430px){.r{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:820px),(max-aspect-ratio:1/1){.mv.play video{top:calc(80px + 8svh);translate:none;width:100%;-webkit-mask:linear-gradient(#0000,#000 8% 88%,#0000);mask:linear-gradient(#0000,#000 8% 88%,#0000)}

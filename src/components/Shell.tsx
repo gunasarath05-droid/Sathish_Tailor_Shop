@@ -2,24 +2,33 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/anek-tamil";
 import "@fontsource/tiro-tamil";
 import "lenis/dist/lenis.css";
-import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
-import { shop } from "@/data/shop";
+import "@/app/globals.css";
+import SmoothScroll from "./SmoothScroll";
+import { shop, site, type Lang } from "@/data/shop";
+import { text } from "@/data/text";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://sathishtailor.vercel.app"),
-  title: "Sathish Tailor Shop, Kallagam | சதீஷ் டெய்லர் ஷாப், கல்லகம்",
-  description:
-    "Ladies and gents tailor in Kallagam: blouse, bridal blouse, chudidhar, shirt, pant, uniform stitching and alterations. Order on WhatsApp: 95515 48148.",
-  openGraph: { images: ["/og.jpg"], locale: "ta_IN", type: "website" },
-};
 export const viewport: Viewport = { themeColor: "#5c0812" };
+
+export function metadataFor(lang: Lang): Metadata {
+  const { title, description, home } = text[lang];
+  return {
+    metadataBase: new URL(site),
+    title,
+    description,
+    alternates: { canonical: home, languages: { ta: text.ta.home, en: text.en.home, "x-default": text.ta.home } },
+    openGraph: { url: home, siteName: shop.name.en, images: ["/og.jpg"], locale: lang === "ta" ? "ta_IN" : "en_IN", type: "website" },
+  };
+}
 
 const week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: shop.nameEn,
+  "@id": site + "/#shop",
+  name: shop.name.en,
+  alternateName: shop.name.ta,
+  url: site + "/",
+  image: site + "/og.jpg",
   telephone: "+" + shop.phoneIntl,
   email: shop.email,
   address: { "@type": "PostalAddress", addressLocality: "Kallagam", addressRegion: "Tamil Nadu", postalCode: "621653", addressCountry: "IN" },
@@ -31,9 +40,10 @@ const jsonLd = {
   sameAs: ["https://www.instagram.com/" + shop.instagram + "/"],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/** The whole <html>, shared by the Tamil and English layouts. */
+export default function Shell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang="ta">
+    <html lang={lang}>
       <body>
         {children}
         <SmoothScroll />
